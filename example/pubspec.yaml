@@ -5,7 +5,7 @@ description: "Demonstrates how to use the flutter_alarm_call plugin."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 environment:
-  sdk: '>=3.6.0 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -27,9 +27,9 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  flutter_local_notifications: ^19.4.2
+  flutter_local_notifications: ^22.3.2
   flutter_timezone: ^5.0.0
-  timezone: ^0.10.1
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

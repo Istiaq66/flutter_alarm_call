@@ -49,9 +49,10 @@ class FlutterAlarmCall {
   static FlutterLocalNotificationsPlugin get _notifications =>
       FlutterLocalNotificationsPlugin();
 
-  static AndroidFlutterLocalNotificationsPlugin? get _android =>
-      _notifications.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+  static AndroidFlutterLocalNotificationsPlugin? get _android => _notifications
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
 
   /// The call ringing right now, or null. Drives `AlarmCallOverlay`.
   static ValueListenable<ActiveAlarmCall?> get activeCall => _activeCall;
@@ -75,21 +76,27 @@ class FlutterAlarmCall {
   static Future<bool> schedule(AlarmCall call, {DateTime? now}) async {
     if (!call.time.isAfter(now ?? DateTime.now())) {
       throw ArgumentError.value(
-          call.time, 'call.time', 'must be in the future');
+        call.time,
+        'call.time',
+        'must be in the future',
+      );
     }
     if (!_isSupported) return false;
     if (!await canScheduleExactAlarms()) return false;
 
     await _notifications.zonedSchedule(
-      call.id,
-      call.callerName,
-      call.body,
-      tz.TZDateTime.from(call.time, tz.local),
-      NotificationDetails(android: buildAndroidDetails(call)),
+      id: call.id,
+      title: call.callerName,
+      body: call.body,
+      scheduledDate: tz.TZDateTime.from(call.time, tz.local),
+      notificationDetails: NotificationDetails(
+        android: buildAndroidDetails(call),
+      ),
       // Exempt from Doze and app standby, and exact to the minute.
       androidScheduleMode: AndroidScheduleMode.alarmClock,
-      matchDateTimeComponents:
-          call.repeatDaily ? DateTimeComponents.time : null,
+      matchDateTimeComponents: call.repeatDaily
+          ? DateTimeComponents.time
+          : null,
       payload: ActiveAlarmCall.payloadFor(call),
     );
     return true;
@@ -138,7 +145,7 @@ class FlutterAlarmCall {
   static Future<void> cancel(int id) async {
     if (!_isSupported) return;
     if (_activeCall.value?.id == id) _stopWatching();
-    await _notifications.cancel(id);
+    await _notifications.cancel(id: id);
   }
 
   /// Picks up a call that launched the app from cold: its full-screen intent,
@@ -159,8 +166,9 @@ class FlutterAlarmCall {
   static bool handleNotificationResponse(NotificationResponse response) {
     if (!_isSupported) return false;
     final id = response.id;
-    final call =
-        id == null ? null : ActiveAlarmCall.fromPayload(id, response.payload);
+    final call = id == null
+        ? null
+        : ActiveAlarmCall.fromPayload(id, response.payload);
     if (call == null) return false;
 
     switch (response.actionId) {
@@ -191,8 +199,10 @@ class FlutterAlarmCall {
 
   static Future<void> _end(int id, {required bool unlock}) async {
     _stopWatching();
-    await AlarmCallPlatform.instance
-        .endCall(notificationId: id, unlock: unlock);
+    await AlarmCallPlatform.instance.endCall(
+      notificationId: id,
+      unlock: unlock,
+    );
   }
 
   /// Shows the call screen for as long as the notification is up. A launch

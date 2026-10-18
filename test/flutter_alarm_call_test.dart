@@ -14,28 +14,22 @@ class _FakePlatform extends AlarmCallPlatform {
   Future<void> endCall({
     required int notificationId,
     required bool unlock,
-  }) async =>
-      ended.add((id: notificationId, unlock: unlock));
+  }) async => ended.add((id: notificationId, unlock: unlock));
 
   @override
   Future<void> releaseLockScreen() async => releases++;
 }
 
-AlarmCall _call({
-  int id = 7,
-  String? rawSound,
-  DateTime? time,
-}) =>
-    AlarmCall(
-      id: id,
-      callerName: 'Namaz',
-      body: 'Time for Fajr',
-      time: time ?? DateTime(2030, 1, 1, 5),
-      answerLabel: 'Wake up',
-      dismissLabel: 'Later',
-      color: const Color(0xFF123456),
-      channel: AlarmCallChannel(rawSound: rawSound),
-    );
+AlarmCall _call({int id = 7, String? rawSound, DateTime? time}) => AlarmCall(
+  id: id,
+  callerName: 'Namaz',
+  body: 'Time for Fajr',
+  time: time ?? DateTime(2030, 1, 1, 5),
+  answerLabel: 'Wake up',
+  dismissLabel: 'Later',
+  color: const Color(0xFF123456),
+  channel: AlarmCallChannel(rawSound: rawSound),
+);
 
 NotificationResponse _response(int id, String? payload, {String? actionId}) =>
     NotificationResponse(
@@ -57,8 +51,8 @@ void main() {
     ringing = {};
     FlutterAlarmCall.debugIsSupported = true;
     FlutterAlarmCall.debugActiveNotifications = () async => [
-          for (final id in ringing) ActiveNotification(id: id),
-        ];
+      for (final id in ringing) ActiveNotification(id: id),
+    ];
   });
 
   tearDown(FlutterAlarmCall.debugReset);
@@ -119,10 +113,7 @@ void main() {
       expect(details.category, AndroidNotificationCategory.alarm);
       expect(details.additionalFlags, contains(4)); // FLAG_INSISTENT
       expect(details.timeoutAfter, 45000);
-      expect(
-        details.actions?.map((a) => a.title),
-        ['Later', 'Wake up'],
-      );
+      expect(details.actions?.map((a) => a.title), ['Later', 'Wake up']);
     });
 
     test('falls back to the device alarm sound', () {
@@ -132,8 +123,9 @@ void main() {
     });
 
     test('plays an app sound when given one', () {
-      final details =
-          FlutterAlarmCall.buildAndroidDetails(_call(rawSound: 'bird'));
+      final details = FlutterAlarmCall.buildAndroidDetails(
+        _call(rawSound: 'bird'),
+      );
 
       expect(
         (details.sound! as RawResourceAndroidNotificationSound).sound,
@@ -158,8 +150,10 @@ void main() {
     test('the full-screen intent shows the call while it rings', () async {
       ringing = {7};
 
-      expect(FlutterAlarmCall.handleNotificationResponse(_response(7, payload)),
-          isTrue);
+      expect(
+        FlutterAlarmCall.handleNotificationResponse(_response(7, payload)),
+        isTrue,
+      );
       await pumpEventQueue();
 
       expect(FlutterAlarmCall.activeCall.value?.callerName, 'Namaz');
@@ -192,8 +186,10 @@ void main() {
     test('off Android nothing is claimed', () {
       FlutterAlarmCall.debugIsSupported = false;
 
-      expect(FlutterAlarmCall.handleNotificationResponse(_response(7, payload)),
-          isFalse);
+      expect(
+        FlutterAlarmCall.handleNotificationResponse(_response(7, payload)),
+        isFalse,
+      );
     });
   });
 
@@ -213,9 +209,9 @@ void main() {
     }
 
     Widget app() => MaterialApp(
-          builder: (context, child) => AlarmCallOverlay(child: child!),
-          home: const Text('home'),
-        );
+      builder: (context, child) => AlarmCallOverlay(child: child!),
+      home: const Text('home'),
+    );
 
     testWidgets('covers the app while a call rings', (tester) async {
       await tester.pumpWidget(app());
@@ -238,8 +234,9 @@ void main() {
       expect(platform.releases, 1);
     });
 
-    testWidgets('dismiss ends the call and backgrounds the app',
-        (tester) async {
+    testWidgets('dismiss ends the call and backgrounds the app', (
+      tester,
+    ) async {
       await tester.pumpWidget(app());
       await ring(tester);
 
@@ -251,13 +248,15 @@ void main() {
     });
 
     testWidgets('takes a custom screen', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        builder: (context, child) => AlarmCallOverlay(
-          screenBuilder: (context, call) => Text('custom ${call.callerName}'),
-          child: child!,
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => AlarmCallOverlay(
+            screenBuilder: (context, call) => Text('custom ${call.callerName}'),
+            child: child!,
+          ),
+          home: const Text('home'),
         ),
-        home: const Text('home'),
-      ));
+      );
       await ring(tester);
 
       expect(find.text('custom Namaz'), findsOneWidget);

@@ -33,7 +33,7 @@ call without deleting a daily schedule.
 ```yaml
 dependencies:
   flutter_alarm_call: ^0.1.0
-  flutter_local_notifications: ^19.4.2
+  flutter_local_notifications: ^22.3.2
 ```
 
 `flutter_local_notifications` needs core library desugaring in
@@ -81,7 +81,7 @@ Future<void> main() async {
 
   // You own flutter_local_notifications' initialize; forward responses.
   await FlutterLocalNotificationsPlugin().initialize(
-    const InitializationSettings(
+    settings: const InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     ),
     onDidReceiveNotificationResponse: (response) {

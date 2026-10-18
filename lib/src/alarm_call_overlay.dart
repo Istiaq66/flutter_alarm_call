@@ -5,10 +5,8 @@ import 'flutter_alarm_call_service.dart';
 
 /// Builds a custom call screen for [call]. Wire the buttons to
 /// [FlutterAlarmCall.answer] and [FlutterAlarmCall.dismiss].
-typedef AlarmCallScreenBuilder = Widget Function(
-  BuildContext context,
-  ActiveAlarmCall call,
-);
+typedef AlarmCallScreenBuilder =
+    Widget Function(BuildContext context, ActiveAlarmCall call);
 
 /// Lays the call screen over [child] while a call is ringing.
 ///
@@ -40,7 +38,8 @@ class AlarmCallOverlay extends StatelessWidget {
           child!,
           if (call != null)
             Positioned.fill(
-              child: screenBuilder?.call(context, call) ??
+              child:
+                  screenBuilder?.call(context, call) ??
                   AlarmCallScreen(call: call),
             ),
         ],
@@ -158,10 +157,9 @@ class _CallButton extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           label,
-          style: Theme.of(context)
-              .textTheme
-              .labelLarge
-              ?.copyWith(color: Colors.white),
+          style: Theme.of(
+            context,
+          ).textTheme.labelLarge?.copyWith(color: Colors.white),
         ),
       ],
     );

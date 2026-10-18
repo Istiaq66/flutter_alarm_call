@@ -24,7 +24,7 @@ Future<void> main() async {
   // The app owns flutter_local_notifications' single response callback and
   // forwards alarm-call responses.
   await FlutterLocalNotificationsPlugin().initialize(
-    const InitializationSettings(
+    settings: const InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     ),
     onDidReceiveNotificationResponse: (response) {
@@ -112,8 +112,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {
       _status = scheduled
           ? 'Rings at ${TimeOfDay.fromDateTime(at).format(context)}'
-              '${daily ? ', then daily' : ''}. Close the app and lock the '
-              'phone to see it take over the lock screen.'
+                '${daily ? ', then daily' : ''}. Close the app and lock the '
+                'phone to see it take over the lock screen.'
           : 'Not scheduled: allow alarms & reminders first.';
     });
   }

@@ -1,3 +1,9 @@
+## 0.2.0
+
+* Raise the `flutter_local_notifications` floor to `^22.3.2` and `timezone` to
+  `^0.11.2`, and the minimum Flutter/Dart SDKs to 3.38.1/3.10.0, to track
+  their latest stable releases.
+
 ## 0.1.0
 
 * Initial release.
