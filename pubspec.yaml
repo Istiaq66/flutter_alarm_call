@@ -3,7 +3,7 @@ description: >-
   Rings like an incoming call at a scheduled time: an Android alarm-clock
   notification with a full-screen call screen over the lock screen, no
   background isolate for OEMs to kill.
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/Istiaq66/flutter_alarm_call
 issue_tracker: https://github.com/Istiaq66/flutter_alarm_call/issues
 topics:
@@ -13,13 +13,14 @@ topics:
   - reminder
 
 environment:
-  sdk: '>=3.10.0 <4.0.0'
-  flutter: '>=3.38.1'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_local_notifications: ^22.3.2
+  flutter_local_notifications: ^23.0.4
+  material_ui: ^1.12.0
   plugin_platform_interface: ^2.1.8
   timezone: ^0.11.2
 

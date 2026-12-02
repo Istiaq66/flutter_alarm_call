@@ -1,12 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'alarm_call.dart';
 import 'flutter_alarm_call_service.dart';
 
 /// Builds a custom call screen for [call]. Wire the buttons to
 /// [FlutterAlarmCall.answer] and [FlutterAlarmCall.dismiss].
-typedef AlarmCallScreenBuilder =
-    Widget Function(BuildContext context, ActiveAlarmCall call);
+typedef AlarmCallScreenBuilder = Widget Function(
+  BuildContext context,
+  ActiveAlarmCall call,
+);
 
 /// Lays the call screen over [child] while a call is ringing.
 ///
@@ -157,9 +159,8 @@ class _CallButton extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelLarge?.copyWith(color: Colors.white),
+          style: Theme.of(context).textTheme.labelLarge
+              ?.copyWith(color: Colors.white),
         ),
       ],
     );

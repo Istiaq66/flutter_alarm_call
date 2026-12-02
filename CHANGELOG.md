@@ -1,3 +1,11 @@
+## 0.3.0
+
+* Import `package:material_ui` instead of the deprecated
+  `package:flutter/material.dart`, which raises the minimum Flutter/Dart SDKs
+  to 3.47.0/3.13.0.
+* Raise the `flutter_local_notifications` floor to `^23.0.4`. Apps need
+  `compileSdk` 37 and Android Gradle Plugin 9.1.1 or higher.
+
 ## 0.2.0
 
 * Raise the `flutter_local_notifications` floor to `^22.3.2` and `timezone` to

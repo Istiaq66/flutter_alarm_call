@@ -30,17 +30,22 @@ call without deleting a daily schedule.
 
 ## Install
 
+Needs Flutter 3.47 or later.
+
 ```yaml
 dependencies:
-  flutter_alarm_call: ^0.1.0
-  flutter_local_notifications: ^22.3.2
+  flutter_alarm_call: ^0.3.0
+  flutter_local_notifications: ^23.0.4
 ```
 
-`flutter_local_notifications` needs core library desugaring in
+`flutter_local_notifications` needs `compileSdk` 37 or higher, Android Gradle
+Plugin 9.1.1 or higher, and core library desugaring in
 `android/app/build.gradle.kts`:
 
 ```kotlin
 android {
+    compileSdk = 37
+
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
     }

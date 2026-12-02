@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "io.github.istiaq66.flutter_alarm_call_example"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 needs 37 or higher.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

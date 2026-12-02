@@ -114,9 +114,9 @@ class ActiveAlarmCall {
       return null;
     }
     try {
-      final json =
-          jsonDecode(payload.substring(alarmCallPayloadPrefix.length))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        payload.substring(alarmCallPayloadPrefix.length),
+      ) as Map<String, dynamic>;
       return ActiveAlarmCall(
         id: id,
         callerName: json['caller'] as String? ?? '',
