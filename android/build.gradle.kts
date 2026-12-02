@@ -28,7 +28,7 @@ plugins {
 android {
     namespace = "io.github.istiaq66.flutter_alarm_call"
 
-    compileSdk = 36
+    compileSdk = 37
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

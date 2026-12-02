@@ -4,7 +4,9 @@
   `package:flutter/material.dart`, which raises the minimum Flutter/Dart SDKs
   to 3.47.0/3.13.0.
 * Raise the `flutter_local_notifications` floor to `^23.0.4`. Apps need
-  `compileSdk` 37 and Android Gradle Plugin 9.1.1 or higher.
+  `compileSdk` 37, Android Gradle Plugin 9.1.1 and Gradle 9.3.1 or higher.
+* Compile the plugin's Android module against API 37, which
+  `flutter_local_notifications` 23's `androidx.core` needs.
 
 ## 0.2.0
 

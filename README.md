@@ -39,8 +39,8 @@ dependencies:
 ```
 
 `flutter_local_notifications` needs `compileSdk` 37 or higher, Android Gradle
-Plugin 9.1.1 or higher, and core library desugaring in
-`android/app/build.gradle.kts`:
+Plugin 9.1.1 or higher (with Gradle 9.3.1 or higher), and core library
+desugaring in `android/app/build.gradle.kts`:
 
 ```kotlin
 android {
